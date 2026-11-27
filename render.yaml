@@ -1,0 +1,20 @@
+# Render Blueprint — Stock Audit App (the counter's own tool; free plan for testing).
+services:
+  - type: web
+    name: stock-audit
+    runtime: docker
+    plan: free
+    region: singapore
+    branch: main
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /up
+    autoDeploy: true
+    envVars:
+      - key: APP_KEY
+        generateValue: true          # Render makes it; never put it in the repo
+      - key: DATABASE_URL
+        sync: false                  # paste the app's OWN Neon connection string in Render (not the shop's database)
+      - key: AUDIT_SHOP_NAME
+        value: 4 แยกไอที (เว็บทดลอง)
+      - key: AUDIT_SHOP_URL
+        sync: false                  # the shop system's address, e.g. its Render test site
